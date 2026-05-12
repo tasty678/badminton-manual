@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>球團管理 · 使用手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#8AAB93;--green-dark:#5C7D6A;--green-light:#EEF4F0;
+  --nude:#E4C9B6;--rose:#D7A49A;--sage:#B5BFA8;--ivory:#E1DAD3;
+  --text:#2C2C2A;--text2:#5F6B65;--text3:#9EA8A3;
+  --bg:#FAFAF8;--surface:#fff;--border:#DBDBDB;
+}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,#7A9E89 0%,#5C7D6A 100%);padding:60px 24px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:.1em;margin-bottom:20px}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:36px;color:#fff;line-height:1.2;margin-bottom:12px;position:relative}
+.hero p{font-size:15px;color:rgba(255,255,255,.75);max-width:360px;margin:0 auto;position:relative}
+.hero-logo{font-size:48px;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2))}
+
+/* NAV */
+.toc{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:0;z-index:100;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.toc::-webkit-scrollbar{display:none}
+.toc-item{white-space:nowrap;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);color:var(--text2);text-decoration:none;flex-shrink:0;transition:all .15s}
+.toc-item:hover,.toc-item.act{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* MAIN */
+.container{max-width:720px;margin:0 auto;padding:0 20px}
+
+/* SECTION */
+.section{padding:48px 0 0}
+.section-num{font-size:11px;font-weight:900;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.section h2{font-family:'Noto Serif TC',serif;font-size:26px;color:var(--text);margin-bottom:6px}
+.section-sub{font-size:14px;color:var(--text2);margin-bottom:32px}
+
+/* STEP CARDS */
+.steps{display:flex;flex-direction:column;gap:20px;margin-bottom:40px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-body h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.step-body p{font-size:13px;color:var(--text2);line-height:1.6}
+.step-body .tip{font-size:12px;color:var(--green-dark);background:var(--green-light);border-radius:8px;padding:6px 10px;margin-top:8px;display:inline-block}
+
+/* MOCK SCREENS */
+.mock{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.08);margin-bottom:32px}
+.mock-bar{background:linear-gradient(135deg,#7A9E89,#5C7D6A);padding:14px 16px 18px;color:#fff}
+.mock-bar-title{font-size:16px;font-weight:700}
+.mock-bar-sub{font-size:11px;opacity:.7;margin-top:2px}
+.mock-body{padding:14px}
+.mock-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.mock-card-title{font-size:14px;font-weight:700;color:var(--text)}
+.mock-card-sub{font-size:11px;color:var(--text2);margin-top:3px}
+.mock-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:700;margin-left:6px}
+.p-green{background:var(--green-light);color:var(--green-dark)}
+.p-nude{background:#FAF5F1;color:#9E7B3A}
+.p-blue{background:#EEF1F3;color:#3D5A66}
+.mock-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.mock-row:last-child{border:none}
+.mock-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.av-g{background:var(--green-light);color:var(--green-dark)}
+.av-b{background:#EEF1F3;color:#3D5A66}
+.mock-name{font-size:13px;font-weight:500;color:var(--text)}
+.mock-sub{font-size:11px;color:var(--text3)}
+.mock-chk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin-left:auto;flex-shrink:0}
+.chk-on{background:var(--green);color:#fff}
+.chk-off{border:1.5px solid var(--border)}
+.mock-tabs{display:flex;border-bottom:1px solid var(--border)}
+.mock-tab{flex:1;text-align:center;font-size:11px;font-weight:600;padding:8px 0;color:var(--text3)}
+.mock-tab.act{color:var(--green);border-bottom:2px solid var(--green)}
+.mock-season{border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid}
+.mock-footer{background:var(--text);border-radius:24px;margin:14px;padding:8px 4px;display:flex}
+.mock-ftab{flex:1;text-align:center;font-size:10px;color:rgba(255,255,255,.5);padding:6px 0}
+.mock-ftab.act{background:rgba(255,255,255,.2);color:#fff;border-radius:20px}
+
+/* FEATURE GRID */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:40px}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.feat-icon{font-size:28px;margin-bottom:8px}
+.feat-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* TIPS */
+.tips-box{background:linear-gradient(135deg,#EEF4F0,#F5FAF7);border:1.5px solid var(--green);border-radius:16px;padding:20px;margin-bottom:40px}
+.tips-box h3{font-size:14px;font-weight:700;color:var(--green-dark);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.tips-box ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.tips-box li{font-size:13px;color:var(--text2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.tips-box li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:48px 0 0}
+
+/* FOOTER */
+.footer{text-align:center;padding:48px 24px;color:var(--text3);font-size:13px}
+.footer strong{color:var(--green);font-weight:700}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;vertical-align:middle}
+.badge-green{background:var(--green-light);color:var(--green-dark)}
+.badge-red{background:#FBF0EF;color:#C0614E}
+
+/* TAG */
+.tag{background:var(--nude);color:#7A5A3A;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+
+@media(max-width:480px){
+  .hero h1{font-size:28px}
+  .feat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">使用手冊 · User Guide</div>
+  <div class="hero-logo">🏸</div>
+  <h1>球團管理<br>使用說明</h1>
+  <p>從新增球團到收費管理，一步一步帶你上手</p>
+</div>
+
+<!-- NAV -->
+<div class="toc">
+  <a href="#start" class="toc-item">🚀 開始</a>
+  <a href="#teams" class="toc-item">🏸 球團</a>
+  <a href="#sessions" class="toc-item">📅 場次</a>
+  <a href="#members" class="toc-item">👥 成員</a>
+  <a href="#attendance" class="toc-item">✅ 出席</a>
+  <a href="#expenses" class="toc-item">💰 費用</a>
+  <a href="#analytics" class="toc-item">📊 統計</a>
+  <a href="#share" class="toc-item">🔗 共享</a>
+  <a href="#tips" class="toc-item">💡 小技巧</a>
+</div>
+
+<div class="container">
+
+<!-- 1. 開始使用 -->
+<div class="section" id="start">
+  <div class="section-num">01 · 開始使用</div>
+  <h2>登入你的帳號</h2>
+  <p class="section-sub">使用 Google 帳號登入，資料會自動雲端同步，手機和電腦都能使用。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>打開 App</h3>
+        <p>前往 <strong>badminton-budget.vercel.app</strong>，或從手機主畫面的 App 圖示進入。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>點擊「使用 Google 帳號登入」</h3>
+        <p>選擇你的 Google 帳號，授權後會自動跳回首頁。</p>
+        <div class="tip">💡 第一次登入會自動建立你的帳號，不需要額外註冊</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>完成！進入首頁</h3>
+        <p>登入成功後會看到首頁，顯示你的球團和最近場次。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首頁 Mock -->
+  <div class="mock">
+    <div class="mock-bar">
+      <div style="font-size:13px;opacity:.8">Good Evening,</div>
+      <div style="font-size:22px;font-weight:700">Cindy</div>
+      <div style="font-size:11px;opacity:.6;margin-top:4px">2026年5月12日 週二</div>
+    </div>
+    <div class="mock-body">
+      <div style="font-size:13px;font-weight:700;color:#5F6B65;margin-bottom:8px">Upcoming Sessions</div>
+      <div class="mock-card" style="border-left:4px solid #8AAB93">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="text-align:center">
+            <div style="font-size:22px;font-weight:700;color:#8AAB93">12</div>
+            <div style="font-size:10px;color:#9EA8A3">5月</div>
+          </div>
+          <div>
+            <div class="mock-card-title">週二羽球團</div>
+            <div class="mock-card-sub">18:00–20:30 · 14/14人</div>
+          </div>
+          <div style="margin-left:auto;font-size:11px;color:#8AAB93;font-weight:600">今天</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <div style="flex:1;text-align:center;padding:6px;border:1.5px solid #8AAB93;border-radius:20px;font-size:12px;font-weight:600;color:#8AAB93">Ongoing</div>
+        <div style="flex:1;text-align:center;padding:6px;border:1.5px solid #DBDBDB;border-radius:20px;font-size:12px;font-weight:600;color:#9EA8A3">Archived</div>
+      </div>
+    </div>
+    <div class="mock-footer">
+      <div class="mock-ftab act">🏠 首頁</div>
+      <div class="mock-ftab">📊 統計</div>
+      <div class="mock-ftab">📅 月曆</div>
+      <div class="mock-ftab">👥 名單</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 2. 球團管理 -->
+<div class="section" id="teams">
+  <div class="section-num">02 · 球團管理</div>
+  <h2>建立你的球團</h2>
+  <p class="section-sub">支援三種球團類型，針對不同需求設計。</p>
+
+  <div class="feat-grid">
+    <div class="feat-card" style="border-left:3px solid #8AAB93">
+      <div class="feat-icon">📅</div>
+      <div class="feat-title">年打 <span class="mock-pill p-green">固定年費</span></div>
+      <div class="feat-desc">固定班制，成員繳年費，每週固定時間打球</div>
+    </div>
+    <div class="feat-card" style="border-left:3px solid #E4C9B6">
+      <div class="feat-icon">🗓</div>
+      <div class="feat-title">季打 <span class="mock-pill p-nude">按季收費</span></div>
+      <div class="feat-desc">每季重新報名，成員可跨季參加，費用分季計算</div>
+    </div>
+    <div class="feat-card" style="border-left:3px solid #A4B1BA">
+      <div class="feat-icon">⚡️</div>
+      <div class="feat-title">臨打 <span class="mock-pill p-blue">單場收費</span></div>
+      <div class="feat-desc">不定期揪打，每場獨立收費，彈性最高</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🗂</div>
+      <div class="feat-title">封存球團</div>
+      <div class="feat-desc">球團結束後可封存，資料保留但不佔主畫面版面</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>點「+ 新增球團」</h3>
+        <p>在首頁底部點擊「+ 新增球團」按鈕。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>填入球團資訊</h3>
+        <p>輸入球團名稱、類型、固定打球日（可多選）、時間、地點。</p>
+        <div class="tip">💡 固定打球日很重要！系統會根據它自動產生場次</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>儲存並開始使用</h3>
+        <p>球團建立後會出現在首頁，點進去開始新增季別和成員。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 3. 場次管理 -->
+<div class="section" id="sessions">
+  <div class="section-num">03 · 場次管理</div>
+  <h2>建立季別和場次</h2>
+  <p class="section-sub">進入球團後，先在「場次」tab 新增季別，系統會自動幫你產生所有場次。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>點右下角 ＋ 按鈕新增季別</h3>
+        <p>填入季別名稱（如「Q1 2026」）、開始和結束日期。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>設定場地數和人數上限</h3>
+        <p>填入場地數和每場地人數，系統會計算總上限。例如：2場地 × 7人 = 14人上限。</p>
+        <div class="tip">💡 預覽區會顯示「預計產生 N 場」，確認後按「產生場次」</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>場次自動產生！</h3>
+        <p>系統根據打球日和日期區間，自動生成所有場次，每場都可以獨立管理。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>調整單場場地（+場地按鈕）</h3>
+        <p>如果某場需要增加場地，點場次右側的「+場地」，調整場地數和人數。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sessions Mock -->
+  <div class="mock">
+    <div class="mock-bar">
+      <div class="mock-bar-title">週二羽球團</div>
+    </div>
+    <div class="mock-tabs">
+      <div class="mock-tab">總覽</div>
+      <div class="mock-tab act">場次</div>
+      <div class="mock-tab">費用</div>
+      <div class="mock-tab">成員</div>
+    </div>
+    <div class="mock-body">
+      <div class="mock-season" style="background:#EEF1F3;border-color:#A4B1BA">
+        <div style="font-size:13px;font-weight:700;color:#3D5A66">Q1 2026</div>
+        <div style="font-size:11px;color:#3D5A6699">13場 · 1/6 – 4/7</div>
+      </div>
+      <div class="mock-season" style="background:#FAF5F1;border-color:#E4C9B6">
+        <div style="font-size:13px;font-weight:700;color:#6B4A28">Q2 2026</div>
+        <div style="font-size:11px;color:#6B4A2899">13場 · 4/14 – 7/7</div>
+      </div>
+      <div class="mock-season" style="background:#FAF2F1;border-color:#D7A49A">
+        <div style="font-size:13px;font-weight:700;color:#5C2E28">Q3 2026</div>
+        <div style="font-size:11px;color:#5C2E2899">13場 · 7/14 – 10/6</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 4. 成員管理 -->
+<div class="section" id="members">
+  <div class="section-num">04 · 成員管理</div>
+  <h2>新增球團成員</h2>
+  <p class="section-sub">在「成員」tab 新增年繳或季繳成員，設定費用和有效期間。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>選擇要新增的分類</h3>
+        <p>年繳成員在最上方，季繳成員在對應季別下方，點「+ 新增」按鈕。</p>
+        <div class="tip">💡 可以從「常用名單」快速選擇，不用手動輸入名字</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>填入費用和區間</h3>
+        <p>設定每場費用。選「完整年繳/季繳」或「設定特定時段」（適合中途加入的成員）。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>標記已繳費</h3>
+        <p>成員繳費後，點「未繳」按鈕變成「已繳」，系統會自動把他所有場次都打勾。</p>
+        <div class="tip">💡 「已繳費」= 年費/季費一次付清；場次打勾 = 那場的錢已收到</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Members Mock -->
+  <div class="mock">
+    <div class="mock-tabs">
+      <div class="mock-tab">總覽</div>
+      <div class="mock-tab">場次</div>
+      <div class="mock-tab">費用</div>
+      <div class="mock-tab act">成員</div>
+    </div>
+    <div class="mock-body">
+      <div style="background:#DDE5DB;border-left:3px solid #8B9E8A;border-radius:10px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;font-weight:700;color:#3A4E38">年繳成員（7人）</div>
+      </div>
+      <div class="mock-row">
+        <div class="mock-avatar av-g">文</div>
+        <div>
+          <div class="mock-name">小文</div>
+          <div class="mock-sub">$230/場 · 完整年繳</div>
+        </div>
+        <span style="font-size:11px;background:#EEF4F0;color:#6A9678;padding:3px 10px;border-radius:20px;font-weight:600;margin-left:auto">已繳</span>
+      </div>
+      <div class="mock-row">
+        <div class="mock-avatar av-g">白</div>
+        <div>
+          <div class="mock-name">小白</div>
+          <div class="mock-sub">$230/場 · 完整年繳</div>
+        </div>
+        <span style="font-size:11px;border:1px solid #DBDBDB;color:#9EA8A3;padding:3px 10px;border-radius:20px;font-weight:600;margin-left:auto">未繳</span>
+      </div>
+      <div style="background:#EDE3DC;border-left:3px solid #B89D8C;border-radius:10px;padding:10px 12px;margin:8px 0">
+        <div style="font-size:12px;font-weight:700;color:#5C3E30">季繳 — Q1（3人）</div>
+      </div>
+      <div class="mock-row">
+        <div class="mock-avatar av-b">張</div>
+        <div>
+          <div class="mock-name">小張</div>
+          <div class="mock-sub">$280/場 · Q1完整季繳</div>
+        </div>
+        <span style="font-size:11px;background:#EEF4F0;color:#6A9678;padding:3px 10px;border-radius:20px;font-weight:600;margin-left:auto">已繳</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 5. 出席管理 -->
+<div class="section" id="attendance">
+  <div class="section-num">05 · 出席與收費</div>
+  <h2>管理每場出席狀況</h2>
+  <p class="section-sub">點擊任一場次，進入出席管理頁面，記錄出席、請假、臨打，以及收費狀況。</p>
+
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">✅</div>
+      <div class="feat-title">打勾收費</div>
+      <div class="feat-desc">點右側圓圈打勾，代表這場的費用已收到</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🚫</div>
+      <div class="feat-title">標記請假</div>
+      <div class="feat-desc">點人像斜線 icon，標記請假。請假不收費，可退費</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">➕</div>
+      <div class="feat-title">新增臨打</div>
+      <div class="feat-desc">點右上角「+ 新增」，加入臨時打球的人</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">👤</div>
+      <div class="feat-title">臨打收費</div>
+      <div class="feat-desc">臨打成員單獨設定費用，打勾代表已收</div>
+    </div>
+  </div>
+
+  <!-- Attendance Mock -->
+  <div class="mock">
+    <div style="background:#F2F4EF;padding:14px 16px;border-bottom:1px solid #DBDBDB">
+      <div style="font-size:16px;font-weight:700">2026年5月12日（週二）</div>
+      <div style="font-size:12px;color:#9EA8A3;margin-top:3px">18:00–20:30 · 2場地 · 每場7人 · 上限14人</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px">
+        <div style="background:#fff;border:1px solid #DBDBDB;border-radius:8px;padding:8px;text-align:center">
+          <div style="font-size:18px;font-weight:700">12</div>
+          <div style="font-size:10px;color:#9EA8A3">今日人數</div>
+        </div>
+        <div style="background:#fff;border:1px solid #DBDBDB;border-radius:8px;padding:8px;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:#9E7B3A">2缺</div>
+          <div style="font-size:10px;color:#9EA8A3">臨打名額</div>
+        </div>
+        <div style="background:#fff;border:1px solid #DBDBDB;border-radius:8px;padding:8px;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:#8AAB93">$1,840</div>
+          <div style="font-size:10px;color:#9EA8A3">已收</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:10px 14px;font-size:11px;font-weight:700;color:#9EA8A3">年繳</div>
+    <div class="mock-row" style="padding:10px 14px">
+      <div class="mock-avatar av-g">文</div>
+      <div style="flex:1">
+        <div class="mock-name">小文</div>
+        <div class="mock-sub">年繳 · $230</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-right:8px">$230</div>
+      <div class="mock-chk chk-on">✓</div>
+    </div>
+    <div class="mock-row" style="padding:10px 14px">
+      <div class="mock-avatar av-g">張</div>
+      <div style="flex:1">
+        <div class="mock-name">小張</div>
+        <div class="mock-sub" style="color:#C0614E">請假中</div>
+      </div>
+      <div style="font-size:11px;color:#C0614E;font-weight:700;margin-right:8px">退$230</div>
+      <div style="font-size:11px;padding:4px 8px;border:1px solid #C0614E;color:#C0614E;border-radius:8px">取消請假</div>
+    </div>
+    <div style="padding:10px 14px;font-size:11px;font-weight:700;color:#9EA8A3;display:flex;align-items:center;justify-content:space-between">
+      臨打（1）· 缺2人
+      <span style="color:#8AAB93;font-size:12px;font-weight:600">+ 新增</span>
+    </div>
+    <div class="mock-row" style="padding:10px 14px">
+      <div class="mock-avatar" style="background:#FAF5F1;color:#9E7B3A">臨</div>
+      <div style="flex:1">
+        <div class="mock-name">小李</div>
+        <div class="mock-sub">代替小張</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-right:8px">$300</div>
+      <div class="mock-chk chk-off"></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 6. 費用 -->
+<div class="section" id="expenses">
+  <div class="section-num">06 · 費用記錄</div>
+  <h2>記錄球團支出</h2>
+  <p class="section-sub">在「費用」tab 記錄場地費、羽球費等支出，自動計算損益。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>點「+ 新增」</h3>
+        <p>選擇費用類別：場地費、羽球費、其他。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>填入金額和說明</h3>
+        <p>輸入費用名稱、金額，選擇「已付」或「未付」狀態。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>在總覽查看損益</h3>
+        <p>進入「總覽」tab，可以看到甜甜圈圖表，顯示已收款、總支出、目前損益。</p>
+        <div class="tip">💡 損益 = 已收款 − 總支出</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 7. 統計 -->
+<div class="section" id="analytics">
+  <div class="section-num">07 · 統計</div>
+  <h2>查看整體數據</h2>
+  <p class="section-sub">底部「統計」tab 顯示所有球團的財務總覽和成員出勤狀況。</p>
+
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">💚</div>
+      <div class="feat-title">財務總覽</div>
+      <div class="feat-desc">所有球團的總收入、總支出、目前損益一覽無遺</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">出勤統計</div>
+      <div class="feat-desc">顯示到今天為止，每位成員的出席場數和比例</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">👤</div>
+      <div class="feat-title">常用名單出勤</div>
+      <div class="feat-desc">追蹤常用名單裡的人，跨球團出勤記錄</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📅</div>
+      <div class="feat-title">月曆視圖</div>
+      <div class="feat-desc">底部「月曆」tab，看所有球團場次，點擊直接進入管理</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 8. 共享 -->
+<div class="section" id="share">
+  <div class="section-num">08 · 共享球團</div>
+  <h2>邀請夥伴一起管理</h2>
+  <p class="section-sub">可以邀請其他人協作，設定「編輯者」或「觀看者」權限。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>進入球團，點右上角 👤+ 圖示</h3>
+        <p>在球團頁面的 topbar 右側找到人像加號的圖示。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>填入對方的 Google Email</h3>
+        <p>選擇權限：</p>
+        <p>・<strong>編輯者</strong> — 可以新增場次、成員、費用、收費打勾</p>
+        <p>・<strong>觀看者</strong> — 只能看，不能修改</p>
+        <div class="tip">💡 對方用同一個 Google 帳號登入 App，就能看到你分享的球團</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>對方登入即可使用</h3>
+        <p>不需要額外操作，對方登入後首頁會自動出現你分享的球團。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <h3>🔒 權限說明</h3>
+    <ul>
+      <li>擁有者可以新增/刪除所有內容、共享球團、刪除球團</li>
+      <li>編輯者可以管理場次、成員、費用、收費，但無法刪除球團</li>
+      <li>觀看者只能查看，不能做任何修改</li>
+      <li>擁有者隨時可以撤銷任何人的權限</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 9. 小技巧 -->
+<div class="section" id="tips">
+  <div class="section-num">09 · 小技巧</div>
+  <h2>讓管理更順手</h2>
+  <p class="section-sub">這些功能可以讓你省下不少時間！</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">💡</div>
+      <div class="step-body">
+        <h3>常用名單先建好</h3>
+        <p>在「名單」tab 把常打球的朋友都加進去，之後新增成員或臨打時可以直接搜尋選取，不用手打名字。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">💡</div>
+      <div class="step-body">
+        <h3>一鍵標記已繳費</h3>
+        <p>成員頁面的「未繳」按鈕點一下變「已繳」，系統會自動把他所有場次都打勾，不用一場一場手動。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">💡</div>
+      <div class="step-body">
+        <h3>加到手機主畫面</h3>
+        <p>iPhone Safari → 分享按鈕 → 「加入主畫面」。App 就像原生 App 一樣，可以全螢幕使用。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">💡</div>
+      <div class="step-body">
+        <h3>月曆快速跳場次</h3>
+        <p>底部「月曆」tab，直接點日期上的球團圓點，快速跳到那場的收費管理頁面。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">💡</div>
+      <div class="step-body">
+        <h3>跨季成員設定</h3>
+        <p>季繳成員可以設定「特定時段」，跨越多個季別都有效，費用會自動計算。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">💡</div>
+      <div class="step-body">
+        <h3>球團封存而非刪除</h3>
+        <p>球團結束時，點卡片底部的「Archive」封存，資料和財務記錄完整保留，還可以在首頁的「Archived」tab 查看。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="font-size:32px;margin-bottom:12px">🏸</div>
+  <div><strong>球團管理</strong> · Ball Team Management</div>
+  <div style="margin-top:6px">有問題請聯絡管理員</div>
+</div>
+
+<script>
+// Highlight active TOC item on scroll
+const sections = document.querySelectorAll('.section[id]');
+const tocItems = document.querySelectorAll('.toc-item');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  tocItems.forEach(t => { t.classList.toggle('act', t.getAttribute('href') === '#'+cur); });
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+</script>
+</body>
+</html>
